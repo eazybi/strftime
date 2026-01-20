@@ -125,6 +125,12 @@ assert.format('%V', null, '52', new Date('2011-01-01 00:00:00 +0000')); // Satur
 assert.format('%V', null, '52', new Date('2012-01-01 00:00:00 +0000')); // Sunday, belongs to week 52 of 2011
 assert.format('%V', null, '01', new Date('2013-01-01 00:00:00 +0000')); // Tuesday, week 1 of 2013
 assert.format('%V', null, '53', new Date('2015-12-31 00:00:00 +0000')); // Thursday, week 53 of 2015
+assert.format('%G', '2011'); // ISO week-numbering year for 2011-06-07
+assert.format('%G', null, '2009', new Date('2010-01-01 00:00:00 +0000')); // Friday, belongs to ISO year 2009
+assert.format('%G', null, '2010', new Date('2011-01-01 00:00:00 +0000')); // Saturday, belongs to ISO year 2010
+assert.format('%G', null, '2011', new Date('2012-01-01 00:00:00 +0000')); // Sunday, belongs to ISO year 2011
+assert.format('%G', null, '2013', new Date('2013-01-01 00:00:00 +0000')); // Tuesday, belongs to ISO year 2013
+assert.format('%G', null, '2015', new Date('2015-12-31 00:00:00 +0000')); // Thursday, belongs to ISO year 2015
 assert.format('%v', ' 7-Jun-2011');
 assert.format('%W', '23');
 assert.format('%W', '23', null, new Date(+Time + 5 * 86400000));

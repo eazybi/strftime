@@ -431,6 +431,12 @@
                             resultString += _processFormat(locale.formats.F, date, locale, timestamp);
                             break;
 
+                        // ISO week-numbering year (4 digits)
+                        // case 'G':
+                        case 71:
+                            resultString += isoWeekYear(date);
+                            break;
+
                         // '00'
                         // case 'H':
                         case 72:
@@ -821,6 +827,18 @@
         var weekNum = Math.ceil((((target - yearStart) / 86400000) + 1) / 7);
 
         return weekNum;
+    }
+
+    // ISO 8601 week-numbering year: the year of the Thursday in the same week
+    function isoWeekYear(date) {
+        // Create a copy of the date and set to nearest Thursday
+        // (current date + 4 - current day number, with Sunday as 7)
+        var target = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+        var dayNum = target.getDay() || 7; // Make Sunday=7 instead of 0
+        target.setDate(target.getDate() + 4 - dayNum);
+
+        // Return the year of the Thursday
+        return target.getFullYear();
     }
 
     // Get the ordinal suffix for a number: st, nd, rd, or th
