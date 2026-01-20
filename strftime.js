@@ -485,6 +485,12 @@
                             resultString += padTill2(weekNumber(date, 'sunday'), padding);
                             break;
 
+                        // '01' - '53'
+                        // case 'V':
+                        case 86:
+                            resultString += padTill2(isoWeekNumber(date), padding);
+                            break;
+
                         // '00'
                         // case 'W':
                         case 87:
@@ -798,6 +804,23 @@
             weekNum = (yday + 7 - weekday) / 7;
 
         return Math.floor(weekNum);
+    }
+
+    // ISO 8601 week number: week 1 is the week containing January 4th
+    function isoWeekNumber(date) {
+        // Create a copy of the date and set to nearest Thursday
+        // (current date + 4 - current day number, with Sunday as 7)
+        var target = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+        var dayNum = target.getDay() || 7; // Make Sunday=7 instead of 0
+        target.setDate(target.getDate() + 4 - dayNum);
+
+        // Get first day of the target's year
+        var yearStart = new Date(target.getFullYear(), 0, 1);
+
+        // Calculate full weeks to nearest Thursday
+        var weekNum = Math.ceil((((target - yearStart) / 86400000) + 1) / 7);
+
+        return weekNum;
     }
 
     // Get the ordinal suffix for a number: st, nd, rd, or th
