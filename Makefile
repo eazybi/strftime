@@ -2,6 +2,7 @@ minify: real-minify test-minified
 
 real-minify: strftime.js
 	rm -f strftime-min.js
+  # Install with npm i -g google-closure-compiler
 	google-closure-compiler <strftime.js >|strftime-min.js
 
 test:
