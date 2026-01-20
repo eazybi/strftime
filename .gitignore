@@ -1,2 +1,4 @@
 *.tmproj
 node_modules
+.claude
+mise.local.toml
